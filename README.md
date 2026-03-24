@@ -1,6 +1,6 @@
 # 📊 Business Sales Performance Analytics
 
-A Power BI dashboard providing a comprehensive view of business sales performance across customers, products, markets, and time periods.
+A Power BI dashboard providing a comprehensive view of business sales performance across customers, products, markets, and time periods — built on a real-world online retail dataset.
 
 ![Dashboard Preview](Business_Sales_Performance_Analytics.png)
 
@@ -55,6 +55,44 @@ A geographic map visual showing revenue distribution across countries, with Euro
 
 ---
 
+## 🗄️ Data Source
+
+**File:** `online_retail.xlsx`  
+**Period:** December 2010 – December 2011  
+**Source:** Online retail transaction records
+
+### Dataset Stats
+
+| Property | Value |
+|---|---|
+| Total Rows | 541,909 |
+| Total Columns | 8 |
+| Unique Invoices | 25,900 |
+| Unique Products | 4,070 |
+| Unique Customers | 4,372 |
+| Countries Covered | 38 |
+
+### Column Descriptions
+
+| Column | Type | Description |
+|---|---|---|
+| `InvoiceNo` | Integer | Unique invoice number for each transaction |
+| `StockCode` | String | Unique product/item code |
+| `Description` | String | Product name and description |
+| `Quantity` | Integer | Number of units purchased per transaction |
+| `InvoiceDate` | DateTime | Date and time the invoice was generated |
+| `UnitPrice` | Float | Price per unit in GBP (£) |
+| `CustomerID` | Integer | Unique identifier for each customer |
+| `Country` | String | Country where the customer is located |
+
+### Data Quality Notes
+
+- `Description` has **1,454 missing values** — handled during data preparation
+- `CustomerID` has **135,080 missing values** — guest/anonymous transactions excluded from customer-level analysis
+- Negative `Quantity` values represent returns/cancellations
+
+---
+
 ## 💡 Key Insights
 
 - The **United Kingdom** contributes over **88%** of total revenue, indicating heavy market concentration.
@@ -75,9 +113,9 @@ A geographic map visual showing revenue distribution across countries, with Euro
 
 ## 🛠️ Tools & Technologies
 
-- **Tool:** Microsoft Power BI Desktop
-- **Data Source:** Retail sales transaction dataset
-- **Visuals Used:** KPI Cards, Bar Charts, Line Chart, Donut Chart, Map Visual, Text Insights Panel
+- **Dashboard:** Microsoft Power BI Desktop
+- **Data Source:** `online_retail.xlsx` — Online retail transaction dataset
+- **Visuals Used:** KPI Cards, Bar Charts, Line Chart, Donut Chart, Map Visual, Insights Panel
 
 ---
 
@@ -87,9 +125,10 @@ A geographic map visual showing revenue distribution across countries, with Euro
    ```bash
    git clone https://github.com/your-username/business-sales-analytics.git
    ```
-2. Open the `.pbix` file in **Power BI Desktop**.
-3. Update the data source connection to point to your dataset if needed.
-4. Refresh the data and explore the dashboard.
+2. Open `online_retail.xlsx` to explore the raw data.
+3. Open the `.pbix` file in **Power BI Desktop**.
+4. Update the data source path to point to your local copy of `online_retail.xlsx` if needed.
+5. Refresh the data and explore the dashboard.
 
 ---
 
@@ -99,6 +138,7 @@ A geographic map visual showing revenue distribution across countries, with Euro
 📦 business-sales-analytics
  ┣ 📊 Business_Sales_Performance_Analytics.pbix   # Power BI report file
  ┣ 📷 Business_Sales_Performance_Analytics.png    # Dashboard screenshot
+ ┣ 📂 online_retail.xlsx                          # Source dataset (541,909 rows)
  ┗ 📄 README.md                                   # Project documentation
 ```
 
@@ -106,4 +146,4 @@ A geographic map visual showing revenue distribution across countries, with Euro
 
 ## 📄 License
 
-This project is for educational and portfolio purposes. Feel free to fork and adapt it for your own use.
+This project is for educational and portfolio purposes. The dataset is based on the publicly available UCI Online Retail dataset. Feel free to fork and adapt it for your own use.
